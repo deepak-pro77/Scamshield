@@ -1,92 +1,115 @@
-# 🛡️ ScamShield — Detect. Protect. Empower.
+ScamShield — Detect. Protect. Empower.
 
-A real-world impact web application that helps people detect and avoid scams by analyzing messages for fraud signals.
+ScamShield is a real-world security web application that helps users identify and avoid scams by analyzing suspicious messages for fraud signals.
 
-## Architecture
+Users can paste emails, WhatsApp texts, job offers, payment notifications, or suspicious messages and instantly receive:
 
-```
+Scam probability score (0–100%)
+
+Risk classification (Low / Medium / High)
+
+Detected red flags with explanations
+
+Actionable safety recommendations
+
+ScamShield is built to make scam detection simple, fast, and understandable for non-technical users.
+
+Why ScamShield Matters
+
+Online scams are increasing globally — especially phishing, fake job offers, lottery fraud, and payment scams.
+
+Many people:
+
+Don’t know what red flags to look for
+
+Panic under urgency tactics
+
+Share sensitive information unknowingly
+
+ScamShield helps users make safer decisions before they click or respond.
+
+Core Features
+
+Probability-based scam scoring system
+
+Risk level classification engine
+
+8 weighted detection categories
+
+Scam type classification (Phishing, Lottery, Job Scam, Payment Fraud, etc.)
+
+Red flag breakdown with human-readable explanations
+
+Contextual safety advice
+
+Example message testing system
+
+Cumulative analysis statistics
+
+Architecture Overview
+
+Backend:
+
+REST API with structured routing
+
+Modular detection engine
+
+Weighted pattern analysis system
+
+Health monitoring and statistics endpoints
+
+Frontend:
+
+Modern responsive UI
+
+Dynamic risk visualization (animated score ring)
+
+Modular component structure
+
+Real-time API integration
+
+Project Structure:
+
 scamshield/
-├── backend/                      # FastAPI Python Backend
-│   ├── app/
-│   │   ├── main.py              # App entry point + CORS
-│   │   ├── config.py            # Settings & configuration
-│   │   ├── models/
-│   │   │   └── schemas.py       # Pydantic request/response models
-│   │   ├── routers/
-│   │   │   └── analysis.py      # API route handlers
-│   │   ├── services/
-│   │   │   └── scam_detector.py # Core detection engine
-│   │   └── utils/
-│   │       └── patterns.py      # Scam pattern definitions
-│   ├── requirements.txt
-│   └── run.py
-├── frontend/                     # React + Vite Frontend
-│   ├── src/
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   ├── components/
-│   │   │   ├── Header.jsx
-│   │   │   ├── Hero.jsx
-│   │   │   ├── MessageInput.jsx
-│   │   │   ├── ResultsPanel.jsx
-│   │   │   ├── ScoreRing.jsx
-│   │   │   ├── RedFlags.jsx
-│   │   │   ├── ThreatClassification.jsx
-│   │   │   ├── SafetyAdvice.jsx
-│   │   │   └── Footer.jsx
-│   │   ├── hooks/
-│   │   │   └── useAnalysis.js
-│   │   ├── utils/
-│   │   │   └── api.js
-│   │   └── styles/
-│   │       └── global.css
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
+├── backend/
+├── frontend/
 └── README.md
-```
 
-## Quick Start
+(Full detailed structure available in repository)
 
-### Backend
-```bash
+API Endpoints
+Method	Endpoint	Description
+POST	/api/v1/analyze	Analyze message for scam indicators
+GET	/api/v1/health	Health check
+GET	/api/v1/examples	Example scam messages
+GET	/api/v1/stats	Analysis statistics
+Local Setup
+
+Backend:
+
 cd backend
 pip install -r requirements.txt
 python run.py
-# API → http://localhost:8000
-# Docs → http://localhost:8000/docs
-```
 
-### Frontend
-```bash
+Frontend:
+
 cd frontend
 npm install
 npm run dev
-# App → http://localhost:5173
-```
+Future Roadmap
 
-## API Endpoints
+AI-powered deep semantic analysis
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/v1/analyze` | Analyze a message for scam indicators |
-| GET | `/api/v1/health` | Health check |
-| GET | `/api/v1/examples` | Get example scam messages for testing |
-| GET | `/api/v1/stats` | Get cumulative analysis statistics |
+URL reputation scanning
 
-## Features
-- Scam probability score (0–100%) with animated ring
-- Risk classification: Low / Medium / High
-- 8 detection categories with weighted scoring
-- Scam type classification (Phishing, Lottery, Job, Payment Fraud, etc.)
-- Contextual red flag explanations
-- Actionable safety advice
-- Quick-load example messages for demo
+Email header analysis
 
-## Future Enhancements
-- AI/LLM-powered deep analysis
-- URL/link reputation scanning
-- Email header analysis
-- Image OCR scam detection
-- Browser extension
-- Multi-language support
+OCR for screenshot-based scams
+
+Browser extension integration
+
+Multi-language support
+
+Vision
+
+ScamShield aims to evolve into a global consumer security tool accessible via web, browser extensions, and mobile platforms.
